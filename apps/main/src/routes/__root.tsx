@@ -4,39 +4,30 @@ import {
   createRootRoute,
   HeadContent,
   Scripts,
+  createRootRouteWithContext,
 } from '@tanstack/react-router'
+import { AppProvider } from '@/provider/app-provider'
+import { QueryClient } from '@tanstack/react-query'
 
-export const Route = createRootRoute({
-  head: () => ({
-    meta: [
-      {
-        charSet: 'utf-8',
-      },
-      {
-        name: 'viewport',
-        content: 'width=device-width, initial-scale=1',
-      },
-    ],
-  }),
-  component: RootComponent,
-})
-
-function RootComponent() {
-  return (
-    <RootDocument>
-      <Outlet />
-    </RootDocument>
-  )
+interface RootRouteContext {
+  queryClient: QueryClient,
 }
 
-function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
+export const Route = createRootRouteWithContext<RootRouteContext>()({
+  
+  shellComponent: RootDocument(),
+})
+
+function RootDocument() {
   return (
     <html>
       <head>
         <HeadContent />
       </head>
       <body>
-        {children}
+        <AppProvider>
+          <Outlet />
+        </AppProvider>
         <Scripts />
       </body>
     </html>
